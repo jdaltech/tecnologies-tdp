@@ -1,0 +1,144 @@
+---
+title: "ACT01 — Creació d'un videotutorial"
+description: "Activitat pràctica de producció i edició de vídeo digital: guió, gravació i muntatge d'un videotutorial."
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+
+<div class="act-header-card">
+  <div class="act-meta-row">
+    <span class="act-pill">🎬 ACTIVITAT 01 · VÍDEO DIGITAL</span>
+    <span class="act-pill">⏱️ Durada del vídeo: 2 – 3 minuts (mínim)</span>
+    <span class="act-pill">🛠️ Eina suggerida: Canva (o editor equivalent)</span>
+  </div>
+  <p>
+    En aquesta activitat haureu de planificar, gravar i editar un <strong>videotutorial de temàtica lliure</strong> (per exemple, com utilitzar una eina digital, un truc informàtic, una recepta, un muntatge manual o l'explicació d'un concepte tècnic). Tot el procés d'edició i muntatge es pot realitzar íntegrament amb <strong>Canva</strong>.
+  </p>
+</div>
+
+<div class="act-section-card">
+
+## 1. Requisits obligatoris del videotutorial
+
+Per considerar la pràctica completa, el muntatge final ha d'integrar tots els elements tècnics i narratius següents:
+
+| Element | Descripció i condicions tècniques |
+| :--- | :--- |
+| **Durada mínima** | Entre **2 i 3 minuts** de durada total (sense comptar temps morts en negre). |
+| **Portada inicial** | Pantalla de títol clara al començament del vídeo amb el nom del tutorial i un disseny cuidat. |
+| **Aparició personal** | **Heu de sortir en imatge en algun moment del vídeo** (encara que sigui una intervenció breu a la introducció, durant una explicació o al tancament). |
+| **Fons visual** | Ús d'un fons coherent (fons de pantalla, escenari virtual, marc gràfic o fons de diapositiva ben integrat). |
+| **Transicions** | Canvis suaus i justificats entre escenes o clips (foses, lliscaments, talls rítmics). |
+| **Efectes visuals** | Aplicació d'almenys un efecte visual, filtre, zoom dinàmic o element gràfic animat que reforci l'explicació. |
+| **Música i àudio** | Pista de **música de fons** regulada a un volum baix perquè no tapi la veu ni l'explicació principal. |
+| **Crèdits finals** | Tancament amb l'autoria del treball, els **programes o plataformes emprats** (gravació, edició, bancs d'àudio) i anotacions d'interès o fonts consultades. |
+
+</div>
+
+<div class="act-section-card">
+
+## 2. Fases de treball recomanades
+
+<CardGrid>
+  <Card title="Fase 1: Guió i estructura" icon="list-format">
+    Defineix el tema i divideix el vídeo en tres blocs: <strong>Introducció</strong> (presentació del problema o objectiu), <strong>Desenvolupament</strong> (passos ordenats i clars) i <strong>Conclusió</strong> (resum final i crèdits).
+  </Card>
+
+  <Card title="Fase 2: Gravació de clips" icon="laptop">
+    Grava la pantalla o les preses amb càmera en un espai ben il·luminat i sense soroll de fons. Recorda gravar el fragment on apareixes en imatge amb una bona enquadració.
+  </Card>
+
+  <Card title="Fase 3: Muntatge a Canva" icon="puzzle">
+    Crea un projecte de tipus <strong>Vídeo (1920×1080 px)</strong> a Canva. Ordena els clips a la línia de temps, afegeix la portada, el fons, les transicions, els efectes i la pista musical ajustant-ne el volum.
+  </Card>
+
+  <Card title="Fase 4: Exportació i lliurament" icon="approve-check">
+    Revisa el resultat complet abans d'exportar. Descarrega el fitxer final en format <strong>MP4 (1080p)</strong> i lliura'l a través de la tasca corresponent de Google Classroom.
+  </Card>
+</CardGrid>
+
+<Aside type="caution" title="Recomanació sobre l'àudio i els drets d'autor">
+  Assegura't que la música de fons no superi el **15 % – 20 % de volum** respecte a la narració de veu i utilitza pistes lliures de drets (com la biblioteca d'àudio integrada a Canva o YouTube Audio Library).
+</Aside>
+
+</div>
+
+<div class="act-section-card">
+
+## 3. Llista de verificació abans del lliurament
+
+Comprova que el teu vídeo compleix tots els punts següents abans de pujar-lo:
+
+- [ ] El vídeo té una durada mínima d'entre **2 i 3 minuts**.
+- [ ] Inclou una **portada inicial** amb el títol del tutorial.
+- [ ] Aparec en imatge en algun moment de la gravació.
+- [ ] S'hi han aplicat **transicions**, almenys un **efecte** i un **fons** adequat.
+- [ ] Conté **música de fons** ben anivellada respecte a la veu.
+- [ ] Acaba amb els **crèdits finals** (autoria, programari utilitzat i anotacions d'interès).
+- [ ] S'ha exportat correctament en format **MP4** i es reprodueix sense errors.
+
+</div>
+
+<style is:global>{`
+  :root {
+    --sl-content-width: 100% !important;
+  }
+  .sl-markdown-content > * {
+    max-width: 100% !important;
+  }
+  .act-header-card {
+    padding: 1.5rem 1.75rem;
+    border-radius: 14px;
+    border-left: 4px solid #38bdf8;
+    background: rgba(15, 23, 42, 0.55);
+    margin-bottom: 1.75rem;
+  }
+  :root[data-theme='light'] .act-header-card {
+    background: rgba(241, 245, 249, 0.9);
+  }
+  .act-header-card p {
+    margin: 0.75rem 0 0 0 !important;
+    font-size: 1.02rem;
+    line-height: 1.6;
+  }
+  .act-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .act-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: rgba(0, 130, 193, 0.18);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+  :root[data-theme='light'] .act-pill {
+    background: rgba(0, 130, 193, 0.1);
+    color: #0369a1;
+  }
+  .act-section-card {
+    padding: 1.75rem 2rem;
+    margin-bottom: 2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    background: rgba(15, 23, 42, 0.35);
+  }
+  :root[data-theme='light'] .act-section-card {
+    background: rgba(248, 250, 252, 0.85);
+    border-color: rgba(0, 130, 193, 0.25);
+  }
+  .act-section-card > h2:first-child {
+    margin-top: 0 !important;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .act-section-card table {
+    width: 100%;
+    display: table;
+  }
+`}</style>

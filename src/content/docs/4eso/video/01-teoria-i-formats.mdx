@@ -1,0 +1,619 @@
+---
+title: "Vídeo digital: Teoria i Formats"
+description: "Introducció al vídeo digital, diferència entre contenidor i còdec, resolució, fotogrames per segon, taxa de bits i programari d'edició."
+---
+
+import { LinkCard, Card, CardGrid, Aside } from '@astrojs/starlight/components';
+
+<div class="vid-intro-banner">
+  <p>
+    En aquest bloc treballarem els fonaments tècnics del <strong>vídeo digital</strong> (com es captura, es comprimeix i s'emmagatzema la imatge en moviment) i coneixerem les principals eines d'edició multipista per crear contingut audiovisual propi.
+  </p>
+</div>
+
+<div class="vid-section-card">
+
+## 1. Fonaments del vídeo digital
+
+Un fitxer de vídeo digital no és una sola peça, sinó la combinació d'una pista d'imatge, una o diverses pistes d'àudio i metadades (subtítols, capítols, etc.). Per comprendre com funcionen, cal distingir quatre conceptes clau:
+
+<CardGrid>
+  <Card title="Contenidor (Format)" icon="document">
+    És l'embolcall del fitxer (l'extensió que veiem: <code>.mp4</code>, <code>.mkv</code>, <code>.mov</code>, <code>.avi</code>, <code>.webm</code>). Guarda junts el vídeo, l'àudio i els subtítols, però no determina per si sol la qualitat de compressió.
+  </Card>
+
+  <Card title="Còdec (Codificador / Descodificador)" icon="setting">
+    És l'algoritme matemàtic encarregat de comprimir el vídeo perquè ocupi menys espai i descomprimir-lo en reproduir-lo (per exemple: <code>H.264</code>, <code>H.265/HEVC</code>, <code>VP9</code>, <code>AV1</code>).
+  </Card>
+
+  <Card title="FPS i Resolució" icon="laptop">
+    La <strong>resolució</strong> indica els píxels d'amplada per alçada (Full HD <code>1920×1080</code>, 4K <code>3840×2160</code>). Els <strong>FPS</strong> (fotogrames per segon) marquen la fluïdesa del moviment (24, 30 o 60 fps).
+  </Card>
+
+  <Card title="Taxa de bits (Bitrate)" icon="rocket">
+    És la quantitat d'informació (en Mbps) que es processa per cada segon de vídeo. Un bitrate més alt conserva més detall visual, però genera fitxers molt més pesants.
+  </Card>
+</CardGrid>
+
+<div class="vid-split-grid">
+  <div class="vid-visual-box">
+    <span class="vid-badge">ESQUEMA VISUAL · CONTENIDOR VS CÒDEC</span>
+    <h3>Com s'empaqueta un fitxer de vídeo?</h3>
+    <svg viewBox="0 0 460 210" fill="none" xmlns="http://www.w3.org/2000/svg" class="vid-svg-diagram">
+      {/* Pistes d'entrada */}
+      <rect x="14" y="26" width="128" height="42" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+      <text x="78" y="45" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="11" font-weight="bold">Pista de Vídeo</text>
+      <text x="78" y="60" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">Còdec: H.264 / AV1</text>
+
+      <rect x="14" y="84" width="128" height="42" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="1.5" />
+      <text x="78" y="103" text-anchor="middle" fill="#4ade80" font-family="sans-serif" font-size="11" font-weight="bold">Pista d'Àudio</text>
+      <text x="78" y="118" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">Còdec: AAC / MP3</text>
+
+      <rect x="14" y="142" width="128" height="42" rx="8" fill="#1e293b" stroke="#facc15" stroke-width="1.5" />
+      <text x="78" y="161" text-anchor="middle" fill="#facc15" font-family="sans-serif" font-size="11" font-weight="bold">Subtítols / Dades</text>
+      <text x="78" y="176" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">Format: SRT / VTT</text>
+
+      {/* Fletxes animades cap al contenidor */}
+      <path d="M148 47 H225" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4" class="stream-flow" />
+      <path d="M148 105 H225" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="6 4" class="stream-flow" />
+      <path d="M148 163 H225" stroke="#facc15" stroke-width="2.5" stroke-dasharray="6 4" class="stream-flow" />
+
+      {/* Caixa Contenidor */}
+      <rect x="232" y="20" width="214" height="170" rx="14" fill="#0f172a" stroke="#0082C1" stroke-width="2.5" />
+      <rect x="232" y="20" width="214" height="34" rx="14" fill="#0082C1" />
+      <rect x="232" y="40" width="214" height="14" fill="#0082C1" />
+      <text x="339" y="42" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="bold">CONTENIDOR (.mp4 / .mkv)</text>
+
+      {/* Blocs interiors */}
+      <rect x="250" y="68" width="178" height="28" rx="6" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" stroke-width="1" />
+      <text x="339" y="86" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="11">Imatge comprimida (H.264)</text>
+
+      <rect x="250" y="106" width="178" height="28" rx="6" fill="rgba(74, 222, 128, 0.15)" stroke="#4ade80" stroke-width="1" />
+      <text x="339" y="124" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="11">So sincronitzat (AAC)</text>
+
+      <rect x="250" y="144" width="178" height="28" rx="6" fill="rgba(250, 204, 21, 0.15)" stroke="#facc15" stroke-width="1" />
+      <text x="339" y="162" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="11">Metadades i subtítols</text>
+    </svg>
+    <p class="vid-caption">
+      Un mateix contenidor <code>.mp4</code> pot guardar vídeo comprimit amb còdecs diferents. Si el teu reproductor no té instal·lat el còdec adequat, sentiràs l'àudio però no veuràs la imatge.
+    </p>
+  </div>
+
+  <div class="vid-visual-box">
+    <span class="vid-badge">PROPORCIÓ DE PANTALLA · ASPECT RATIO</span>
+    <h3>Formats segons on es publica el vídeo</h3>
+    <div class="aspect-examples">
+      <div class="aspect-item">
+        <div class="aspect-box ratio-16-9">16:9</div>
+        <strong>Horitzontal (Panoràmic)</strong>
+        <span>YouTube, televisió, monitors i tutorials d'ordinador (1920×1080 px).</span>
+      </div>
+      <div class="aspect-item">
+        <div class="aspect-box ratio-9-16">9:16</div>
+        <strong>Vertical (Mòbil)</strong>
+        <span>TikTok, Instagram Reels i YouTube Shorts (1080×1920 px).</span>
+      </div>
+      <div class="aspect-item">
+        <div class="aspect-box ratio-1-1">1:1</div>
+        <strong>Quadrat</strong>
+        <span>Publicacions clàssiques de xarxes socials (1080×1080 px).</span>
+      </div>
+    </div>
+    <p class="vid-caption">
+      És fonamental decidir la relació d'aspecte <strong>abans de començar a editar</strong> per evitar franges negres als costats o retalls inesperats de la imatge.
+    </p>
+  </div>
+</div>
+
+<LinkCard
+  title="Lectura de referència — Formats de vídeo: tot el que hauries de saber"
+  description="Guia visual d'Emezeta sobre contenidors, còdecs, resolucions i compatibilitat."
+  href="https://www.emezeta.com/articulos/formatos-de-video-todo-lo-que-deberias-saber/"
+  target="_blank"
+/>
+
+</div>
+
+<div class="vid-section-card">
+
+## 2. Laboratori interactiu: FPS, Resolució i Pes del fitxer
+
+Experimenta amb els controls següents per comprovar visualment com canvien els **fotogrames per segon (FPS)** en el moviment i quants megabytes ocupa un vídeo segons la seva **resolució** i **taxa de bits (bitrate)**:
+
+<div class="vid-sim-container" id="video-lab">
+  <div class="vid-sim-controls">
+    <div class="sim-control-group">
+      <label for="fps-select"><strong>Fotogrames per segon (FPS):</strong> <span id="fps-display" class="sim-highlight">30 fps</span></label>
+      <div class="fps-buttons">
+        <button type="button" class="fps-btn" data-fps="12">12 fps (Stop-motion)</button>
+        <button type="button" class="fps-btn" data-fps="24">24 fps (Cinema)</button>
+        <button type="button" class="fps-btn active" data-fps="30">30 fps (Estàndard)</button>
+        <button type="button" class="fps-btn" data-fps="60">60 fps (Esports / Gaming)</button>
+      </div>
+    </div>
+
+    <div class="sim-control-row">
+      <div class="sim-control-group">
+        <label for="res-select"><strong>Resolució d'imatge:</strong></label>
+        <select id="res-select" class="sim-select">
+          <option value="5">HD 720p (1280 × 720) — ~5 Mbps</option>
+          <option value="12" selected>Full HD 1080p (1920 × 1080) — ~12 Mbps</option>
+          <option value="45">4K UHD (3840 × 2160) — ~45 Mbps</option>
+        </select>
+      </div>
+
+      <div class="sim-control-group">
+        <label for="dur-range"><strong>Durada del vídeo:</strong> <span id="dur-display" class="sim-highlight">3 minuts</span></label>
+        <input type="range" id="dur-range" min="1" max="15" value="3" class="sim-range" />
+      </div>
+    </div>
+
+    <div class="sim-stats-bar">
+      <div class="sim-stat">
+        <span class="stat-label">Total de fotogrames</span>
+        <span class="stat-value" id="stat-frames">5.400 imatges</span>
+      </div>
+      <div class="sim-stat">
+        <span class="stat-label">Pes estimat del fitxer (.mp4)</span>
+        <span class="stat-value" id="stat-size">270 MB</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vid-sim-stage">
+    <div class="stage-header">
+      <span>Comparador visual de fluïdesa en directe</span>
+      <span id="stage-fps-tag">30 FPS</span>
+    </div>
+    <canvas id="fps-canvas" width="520" height="150"></canvas>
+    <p class="stage-hint">
+      Observa la diferència de suavitat entre la barra superior (<strong>60 fps de referència</strong>) i la barra inferior (<strong><span id="stage-fps-text">30</span> fps seleccionats</strong>).
+    </p>
+  </div>
+</div>
+
+</div>
+
+<div class="vid-section-card">
+
+## 3. Activitat prèvia: Recerca sobre formats i editors de vídeo
+
+<LinkCard
+  title="Obrir Google Docs — Activitat prèvia de Vídeo"
+  description="Document de treball per respondre les qüestions tècniques i completar la taula d'editors."
+  href="https://docs.google.com/document/d/1ML8KkvR-Ow2Q-3me5CqRj7kT9Y4ZhsoOjpHsSxyCJwM/edit?usp=sharing"
+  target="_blank"
+/>
+
+Obre el document de treball de **Google Docs** superior (o accedeix a la teva còpia assignada a Google Classroom) i completa les dues parts de la recerca:
+- **Part A:** Anàlisi tècnica sobre contenidors, còdecs, fotogrames per segon (FPS) i elecció de formats per publicar a la xarxa.
+- **Part B:** Cerca i classificació comparativa de **5 editors de vídeo** diferents segons el seu entorn, llicència i nivell de dificultat.
+
+<Aside type="tip" title="Eina recomanada per a la pràctica següent">
+  Un cop completada aquesta recerca inicial, passaràs a l'**ACT01 (Creació d'un videotutorial)**, on podràs realitzar tot el muntatge amb **Canva** o amb qualsevol dels editors gratuïts que hagis investigat.
+</Aside>
+
+</div>
+
+<script>{`
+  function initVideoLab() {
+    const canvas = document.getElementById('fps-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    const fpsButtons = document.querySelectorAll('.fps-btn');
+    const resSelect = document.getElementById('res-select');
+    const durRange = document.getElementById('dur-range');
+
+    const fpsDisplay = document.getElementById('fps-display');
+    const durDisplay = document.getElementById('dur-display');
+    const statFrames = document.getElementById('stat-frames');
+    const statSize = document.getElementById('stat-size');
+    const stageFpsTag = document.getElementById('stage-fps-tag');
+    const stageFpsText = document.getElementById('stage-fps-text');
+
+    let selectedFps = 30;
+    let lastSimFrameTime = 0;
+    let simX = 40;
+    let simDir = 1;
+
+    function updateCalculations() {
+      const bitrateMbps = parseFloat(resSelect.value);
+      const minutes = parseInt(durRange.value, 10);
+      const totalSeconds = minutes * 60;
+
+      fpsDisplay.textContent = selectedFps + ' fps';
+      stageFpsTag.textContent = selectedFps + ' FPS';
+      stageFpsText.textContent = selectedFps;
+      durDisplay.textContent = minutes === 1 ? '1 minut' : minutes + ' minuts';
+
+      const totalFrames = totalSeconds * selectedFps;
+      statFrames.textContent = totalFrames.toLocaleString('ca-ES') + ' imatges';
+
+      // Càlcul: (Mbps * segons) / 8 = Megabytes
+      const sizeMB = (bitrateMbps * totalSeconds) / 8;
+      if (sizeMB >= 1024) {
+        statSize.textContent = (sizeMB / 1024).toFixed(2) + ' GB';
+      } else {
+        statSize.textContent = Math.round(sizeMB) + ' MB';
+      }
+    }
+
+    fpsButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fpsButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedFps = parseInt(btn.getAttribute('data-fps'), 10);
+        updateCalculations();
+      });
+    });
+
+    resSelect.addEventListener('change', updateCalculations);
+    durRange.addEventListener('input', updateCalculations);
+
+    function animate(timestamp) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const travelWidth = w - 80;
+
+      // Posició real contínua (60 fps de referència)
+      const cycle = (timestamp / 1800) % 2;
+      const norm = cycle <= 1 ? cycle : 2 - cycle;
+      const refX = 40 + norm * travelWidth;
+
+      // Posició mostrejada als FPS seleccionats
+      const frameInterval = 1000 / selectedFps;
+      if (timestamp - lastSimFrameTime >= frameInterval) {
+        simX = refX;
+        lastSimFrameTime = timestamp;
+      }
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Línia guia superior (60 FPS)
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(40, 45);
+      ctx.lineTo(w - 40, 45);
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px sans-serif';
+      ctx.fillText('Referència: 60 FPS', 40, 24);
+
+      ctx.fillStyle = '#4ade80';
+      ctx.beginPath();
+      ctx.arc(refX, 45, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Línia guia inferior (FPS seleccionats)
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.beginPath();
+      ctx.moveTo(40, 112);
+      ctx.lineTo(w - 40, 112);
+      ctx.stroke();
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText('Simulació: ' + selectedFps + ' FPS', 40, 91);
+
+      ctx.beginPath();
+      ctx.arc(simX, 112, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      requestAnimationFrame(animate);
+    }
+
+    updateCalculations();
+    requestAnimationFrame(animate);
+  }
+
+  initVideoLab();
+  document.addEventListener('astro:page-load', initVideoLab);
+`}</script>
+
+<style is:global>{`
+  :root {
+    --sl-content-width: 100% !important;
+  }
+  .sl-markdown-content > * {
+    max-width: 100% !important;
+  }
+
+  .vid-intro-banner {
+    padding: 1.25rem 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid #38bdf8;
+    background: rgba(15, 23, 42, 0.55);
+    margin-bottom: 1.75rem;
+  }
+  :root[data-theme='light'] .vid-intro-banner {
+    background: rgba(241, 245, 249, 0.9);
+  }
+  .vid-intro-banner p {
+    margin: 0 !important;
+    font-size: 1.02rem;
+    line-height: 1.6;
+  }
+
+  .vid-section-card {
+    padding: 1.75rem 2rem;
+    margin-bottom: 2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    background: rgba(15, 23, 42, 0.35);
+  }
+  :root[data-theme='light'] .vid-section-card {
+    background: rgba(248, 250, 252, 0.85);
+    border-color: rgba(0, 130, 193, 0.25);
+  }
+  .vid-section-card > h2:first-child {
+    margin-top: 0 !important;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  }
+
+  /* Graella visual de 2 columnes */
+  .vid-split-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 1.5rem 0 !important;
+    align-items: stretch;
+  }
+  .vid-visual-box {
+    padding: 1.25rem;
+    border-radius: 14px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    background: rgba(15, 23, 42, 0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0 !important;
+  }
+  :root[data-theme='light'] .vid-visual-box {
+    background: #ffffff;
+  }
+  .vid-badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.2rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: rgba(0, 130, 193, 0.2);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+  .vid-visual-box h3 {
+    margin: 0.65rem 0 0.85rem 0 !important;
+    font-size: 1.08rem !important;
+  }
+  .vid-svg-diagram {
+    width: 100%;
+    height: auto;
+  }
+  .vid-caption {
+    margin: 0.85rem 0 0 0 !important;
+    font-size: 0.88rem;
+    color: #94a3b8;
+    line-height: 1.5;
+  }
+  :root[data-theme='light'] .vid-caption {
+    color: #475569;
+  }
+
+  /* Animació flux SVG */
+  .stream-flow {
+    animation: dashMove 1.4s linear infinite;
+  }
+  @keyframes dashMove {
+    to {
+      stroke-dashoffset: -20;
+    }
+  }
+
+  /* Relacions d'aspecte */
+  .aspect-examples {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    align-items: end;
+    margin: 0.5rem 0;
+  }
+  .aspect-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.4rem;
+    margin: 0 !important;
+  }
+  .aspect-item strong {
+    font-size: 0.85rem;
+  }
+  .aspect-item span {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    line-height: 1.35;
+  }
+  .aspect-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 130, 193, 0.2);
+    border: 2px solid #38bdf8;
+    border-radius: 8px;
+    color: #38bdf8;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .ratio-16-9 {
+    width: 96px;
+    height: 54px;
+  }
+  .ratio-9-16 {
+    width: 46px;
+    height: 82px;
+  }
+  .ratio-1-1 {
+    width: 64px;
+    height: 64px;
+  }
+
+  /* Simulador interactiu */
+  .vid-sim-container {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    border-radius: 14px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: rgba(15, 23, 42, 0.65);
+    margin-top: 1rem !important;
+  }
+  :root[data-theme='light'] .vid-sim-container {
+    background: #f1f5f9;
+  }
+  .vid-sim-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0 !important;
+  }
+  .sim-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin: 0 !important;
+  }
+.sim-control-row {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 0.85rem;
+    align-items: end;
+    margin: 0 !important;
+  }
+  .sim-highlight {
+    color: #38bdf8;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .fps-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0 !important;
+  }
+  .fps-btn {
+    margin: 0 !important;
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(30, 41, 59, 0.8);
+    color: #e2e8f0;
+    font-size: 0.82rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .fps-btn:hover {
+    border-color: #38bdf8;
+  }
+  .fps-btn.active {
+    background: #0082C1;
+    border-color: #38bdf8;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .sim-select {
+    padding: 0.45rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: #1e293b;
+    color: #f8fafc;
+    font-size: 0.85rem;
+  }
+  .sim-range {
+    width: 100%;
+    accent-color: #38bdf8;
+    margin-top: 0.45rem;
+  }
+  .sim-stats-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding: 0.85rem;
+    border-radius: 10px;
+    background: rgba(2, 132, 199, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    margin: 0 !important;
+  }
+  .sim-stat {
+    display: flex;
+    flex-direction: column;
+    margin: 0 !important;
+  }
+  .stat-label {
+    font-size: 0.76rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .stat-value {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #38bdf8;
+  }
+
+  .vid-sim-stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.9rem;
+    border-radius: 12px;
+    background: #090d16;
+    border: 1px solid #1e293b;
+    margin: 0 !important;
+  }
+  .stage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: #94a3b8;
+    margin-bottom: 0.4rem !important;
+  }
+  #stage-fps-tag {
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.2);
+    color: #38bdf8;
+    font-weight: 700;
+    font-family: monospace;
+  }
+  #fps-canvas {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background: #0f172a;
+  }
+  .stage-hint {
+    margin: 0.5rem 0 0 0 !important;
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+
+  @media (max-width: 960px) {
+    .vid-split-grid,
+    .vid-sim-container,
+    .sim-control-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .vid-section-card {
+      padding: 1.25rem;
+    }
+  }
+`}</style>

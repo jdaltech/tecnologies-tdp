@@ -1,0 +1,1617 @@
+---
+title: "Teoria de xarxes informàtiques"
+description: "Conceptes fonamentals de les xarxes d'ordinadors: definició, avantatges, topologies físiques, maquinari de connexió (cablejat i Wi-Fi) i protocols de comunicació."
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+
+<div class="xarxes-intro-banner">
+  <p>
+    En aquesta unitat estudiarem què és una <strong>xarxa informàtica</strong>, quins avantatges aporta a l'hora de treballar amb diversos dispositius, com s'organitzen físicament els equips (<strong>topologies</strong>), quin <strong>maquinari</strong> fa possible la connexió (tant per cable com sense fils) i com es comuniquen les dades mitjançant els <strong>protocols de xarxa</strong>.
+  </p>
+</div>
+
+<div class="xarxes-section-card">
+
+## 1. Què és una xarxa informàtica i quins avantatges té?
+
+Una **xarxa informàtica** és un conjunt d'ordinadors i dispositius interconnectats entre si que permet compartir **recursos físics** (impressores, discs durs, connexió a Internet...) i **informació** (programes, fitxers i dades).
+
+<CardGrid>
+  <Card title="Compartir perifèrics" icon="laptop">
+    Permet que diversos ordinadors utilitzin una mateixa impressora, escàner o servidor d'emmagatzematge sense necessitat de tenir-los connectats individualment.
+  </Card>
+
+  <Card title="Compartir informació" icon="document">
+    Facilita l'intercanvi ràpid de documents i l'eliminació de dades disperses o duplicades entre diferents ordinadors.
+  </Card>
+
+  <Card title="Control d'usuaris" icon="setting">
+    Ofereix una gestió centralitzada i un control d'accessos i permisos molt més exhaustiu sobre qui pot veure o modificar cada recurs.
+  </Card>
+
+  <Card title="Còpies de seguretat" icon="approve-check">
+    Permet automatitzar còpies de seguretat (<em>backups</em>) centralitzades de manera molt més ràpida, ordenada i segura.
+  </Card>
+</CardGrid>
+
+</div>
+
+<div class="xarxes-section-card">
+
+## 2. Tipus de xarxes: Topologies físiques
+
+Segons la disposició física dels cables i dels nodes (ordinadors o dispositius connectats), distingim quatre **topologies de xarxa** clàssiques:
+
+<div class="topo-grid">
+  <div class="topo-card">
+    <span class="topo-badge">TOPOLOGIA 01</span>
+    <h3>En estrella</h3>
+    <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="topo-svg">
+      <line x1="110" y1="70" x2="110" y2="24" stroke="#38bdf8" stroke-width="2" />
+      <line x1="110" y1="70" x2="165" y2="52" stroke="#38bdf8" stroke-width="2" />
+      <line x1="110" y1="70" x2="150" y2="112" stroke="#38bdf8" stroke-width="2" />
+      <line x1="110" y1="70" x2="70" y2="112" stroke="#38bdf8" stroke-width="2" />
+      <line x1="110" y1="70" x2="55" y2="52" stroke="#38bdf8" stroke-width="2" />
+      <rect x="92" y="56" width="36" height="28" rx="6" fill="#0082C1" stroke="#38bdf8" stroke-width="2" />
+      <text x="110" y="74" text-anchor="middle" fill="#fff" font-size="9" font-family="monospace" font-weight="bold">SW</text>
+      <circle cx="110" cy="22" r="10" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+      <circle cx="167" cy="52" r="10" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+      <circle cx="150" cy="114" r="10" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+      <circle cx="70" cy="114" r="10" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+      <circle cx="53" cy="52" r="10" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+    </svg>
+    <p>
+      Tots els ordinadors estan connectats a un <strong>node central</strong> (un <em>switch</em> o punt d'accés). És la més habitual avui dia: si falla un enllaç individual, la resta de la xarxa continua funcionant.
+    </p>
+  </div>
+
+  <div class="topo-card">
+    <span class="topo-badge">TOPOLOGIA 02</span>
+    <h3>En arbre</h3>
+    <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="topo-svg">
+      <line x1="110" y1="24" x2="65" y2="64" stroke="#38bdf8" stroke-width="2" />
+      <line x1="110" y1="24" x2="155" y2="64" stroke="#38bdf8" stroke-width="2" />
+      <line x1="65" y1="64" x2="40" y2="112" stroke="#38bdf8" stroke-width="2" />
+      <line x1="65" y1="64" x2="90" y2="112" stroke="#38bdf8" stroke-width="2" />
+      <line x1="155" y1="64" x2="130" y2="112" stroke="#38bdf8" stroke-width="2" />
+      <line x1="155" y1="64" x2="180" y2="112" stroke="#38bdf8" stroke-width="2" />
+      <rect x="94" y="12" width="32" height="22" rx="5" fill="#0082C1" stroke="#38bdf8" stroke-width="2" />
+      <rect x="51" y="54" width="28" height="20" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+      <rect x="141" y="54" width="28" height="20" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+      <circle cx="40" cy="114" r="9" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+      <circle cx="90" cy="114" r="9" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+      <circle cx="130" cy="114" r="9" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+      <circle cx="180" cy="114" r="9" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+    </svg>
+    <p>
+      Estructura jeràrquica en què un node principal es ramifica en nodes secundaris, com les branques d'un arbre. S'utilitza per connectar diverses xarxes en estrella entre si (per exemple, diferents aules d'un institut).
+    </p>
+  </div>
+
+  <div class="topo-card">
+    <span class="topo-badge">TOPOLOGIA 03</span>
+    <h3>En bus</h3>
+    <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="topo-svg">
+      <line x1="22" y1="70" x2="198" y2="70" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="16" y="64" width="6" height="12" fill="#facc15" />
+      <rect x="198" y="64" width="6" height="12" fill="#facc15" />
+      <line x1="55" y1="70" x2="55" y2="32" stroke="#94a3b8" stroke-width="2" />
+      <line x1="110" y1="70" x2="110" y2="108" stroke="#94a3b8" stroke-width="2" />
+      <line x1="165" y1="70" x2="165" y2="32" stroke="#94a3b8" stroke-width="2" />
+      <circle cx="55" cy="28" r="10" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+      <circle cx="110" cy="112" r="10" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+      <circle cx="165" cy="28" r="10" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+    </svg>
+    <p>
+      Tots els equips comparteixen un <strong>únic cable troncal</strong> amb terminadors als extrems. És senzilla i econòmica, però si el cable principal es talla, tota la xarxa deixa de funcionar.
+    </p>
+  </div>
+
+  <div class="topo-card">
+    <span class="topo-badge">TOPOLOGIA 04</span>
+    <h3>En anell</h3>
+    <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="topo-svg">
+      <circle cx="110" cy="70" r="44" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4" class="ring-spin" />
+      <circle cx="110" cy="26" r="10" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+      <circle cx="154" cy="70" r="10" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+      <circle cx="110" cy="114" r="10" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+      <circle cx="66" cy="70" r="10" fill="#1e293b" stroke="#4ade80" stroke-width="2" />
+    </svg>
+    <p>
+      Cada ordinador està connectat amb el següent formant un <strong>cercle tancat</strong>. La informació viatja en un sol sentit passant d'un equip a un altre fins a arribar al destinatari.
+    </p>
+  </div>
+</div>
+
+</div>
+
+<div class="xarxes-section-card">
+
+## 3. Elements físics (Maquinari) d'una xarxa
+
+Per construir una xarxa informàtica necessitem els components físics següents, que permeten tant la connexió per cable com la connexió sense fils (Wi-Fi):
+
+<div class="hw-grid">
+  <div class="hw-card">
+    <span class="topo-badge">COMPONENT 01</span>
+    <h3>Targeta de xarxa (NIC)</h3>
+    <p>
+      <em>Network Interface Card</em>. És el component instal·lat a cada ordinador o dispositiu que permet enviar i rebre dades (pot ser Ethernet per cable o targeta Wi-Fi). Cada targeta té un identificador únic de fàbrica anomenat <strong>adreça MAC</strong>.
+    </p>
+    <div class="hw-svg-box">
+      <svg viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="hw-svg">
+        {/* Placa PCB */}
+        <rect x="42" y="24" width="165" height="62" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="2" />
+        {/* Connectors daurats PCIe */}
+        <rect x="65" y="86" width="60" height="8" rx="1.5" fill="#facc15" />
+        <rect x="132" y="86" width="24" height="8" rx="1.5" fill="#facc15" />
+        {/* Xip controlador */}
+        <rect x="98" y="40" width="38" height="30" rx="3" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5" />
+        <text x="117" y="58" text-anchor="middle" fill="#38bdf8" font-size="8" font-family="monospace">NIC</text>
+        {/* Suport metàl·lic i port RJ45 */}
+        <rect x="34" y="14" width="8" height="82" rx="2" fill="#94a3b8" />
+        <rect x="24" y="34" width="16" height="22" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+        {/* Antena Wi-Fi */}
+        <line x1="30" y1="74" x2="14" y2="30" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+        <path d="M165 44 Q175 34 185 44" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+        <path d="M160 37 Q175 22 190 37" stroke="#0082C1" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="hw-card">
+    <span class="topo-badge">COMPONENT 02</span>
+    <h3>Medi de transmissió: Cable UTP i Wi-Fi</h3>
+    <p>
+      Les dades viatgen per <strong>cable UTP</strong> (4 parells de fils de coure trenats rematats amb connectors <strong>RJ45</strong>) o bé per l'aire mitjançant ones electromagnètiques de radiofreqüència (estàndards <strong>Wi-Fi</strong> en bandes de 2,4 GHz i 5 GHz).
+    </p>
+    <div class="hw-svg-box">
+      <svg viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="hw-svg">
+        {/* Costat esquerre: Cable UTP + RJ45 */}
+        <rect x="18" y="44" width="46" height="16" rx="4" fill="#0284c7" />
+        <path d="M64 48 H84 M64 52 H84 M64 56 H84" stroke="#facc15" stroke-width="2" />
+        <rect x="84" y="38" width="28" height="28" rx="4" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="2" />
+        <text x="64" y="88" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="sans-serif">Cable UTP + RJ45</text>
+
+        {/* Separador */}
+        <line x1="130" y1="20" x2="130" y2="92" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4" />
+
+        {/* Costat dret: Ones Wi-Fi */}
+        <circle cx="195" cy="66" r="5" fill="#4ade80" />
+        <path d="M181 54 Q195 40 209 54" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" class="wifi-wave-1" />
+        <path d="M171 44 Q195 22 219 44" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" class="wifi-wave-2" />
+        <path d="M161 34 Q195 4 229 34" stroke="#0082C1" stroke-width="2.5" stroke-linecap="round" class="wifi-wave-3" />
+        <text x="195" y="88" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="sans-serif">Sense fils (Wi-Fi)</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hw-card">
+    <span class="topo-badge">COMPONENT 03</span>
+    <h3>Switch (Commutador)</h3>
+    <p>
+      Dispositiu amb múltiples ports (boques) físics. Genera a la seva memòria interna una <strong>taula d'adreces MAC</strong> per saber què hi ha connectat a cada port i envia les dades <strong>només al destinatari</strong>.
+    </p>
+    <div class="hw-svg-box">
+      <svg viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="hw-svg">
+        {/* Xassís del Switch */}
+        <rect x="20" y="32" width="220" height="46" rx="7" fill="#0f172a" stroke="#0082C1" stroke-width="2.5" />
+        <text x="46" y="59" fill="#38bdf8" font-size="10" font-weight="bold" font-family="monospace">SWITCH</text>
+        {/* 6 Ports RJ45 */}
+        <rect x="92" y="42" width="18" height="16" rx="2" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
+        <rect x="115" y="42" width="18" height="16" rx="2" fill="#1e293b" stroke="#4ade80" stroke-width="1.5" />
+        <rect x="138" y="42" width="18" height="16" rx="2" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
+        <rect x="161" y="42" width="18" height="16" rx="2" fill="#1e293b" stroke="#4ade80" stroke-width="1.5" />
+        <rect x="184" y="42" width="18" height="16" rx="2" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
+        <rect x="207" y="42" width="18" height="16" rx="2" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
+        {/* LEDs actius només als ports d'origen i destí */}
+        <circle cx="124" cy="66" r="3" fill="#4ade80" />
+        <circle cx="170" cy="66" r="3" fill="#4ade80" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="hw-card">
+    <span class="topo-badge">COMPONENT 04</span>
+    <h3>Router i Punt d'accés Wi-Fi (AP)</h3>
+    <p>
+      El <strong>router</strong> (encaminador) connecta la nostra xarxa local (LAN) amb l'exterior (Internet). Habitualment integra un <strong>punt d'accés Wi-Fi</strong> amb antenes que emet el senyal sense fils per a portàtils, mòbils i tauletes.
+    </p>
+    <div class="hw-svg-box">
+      <svg viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="hw-svg">
+        {/* Antenes */}
+        <line x1="65" y1="54" x2="55" y2="18" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="130" y1="54" x2="130" y2="14" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="195" y1="54" x2="205" y2="18" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+        {/* Cos del Router */}
+        <rect x="35" y="54" width="190" height="34" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+        {/* Llums d'estat */}
+        <circle cx="62" cy="71" r="3.5" fill="#4ade80" />
+        <circle cx="78" cy="71" r="3.5" fill="#4ade80" />
+        <circle cx="94" cy="71" r="3.5" fill="#38bdf8" />
+        <circle cx="110" cy="71" r="3.5" fill="#facc15" />
+        <text x="175" y="75" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="monospace">ROUTER + Wi-Fi</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<Aside type="note" title="Què era un Hub (concentrador)?">
+  Antigament s'utilitzaven <strong>Hubs</strong> en lloc de Switchs. Un Hub no reconeix quin equip té connectat a cada port, de manera que <strong>reenvia la informació a tots els ports alhora</strong>, provocant col·lisions i alentint la xarxa. Avui dia han estat substituïts completament pels Switchs.
+</Aside>
+
+<div class="utp-explorer-box" id="utp-lab">
+  <div class="sim-top-bar">
+    <div>
+      <span class="topo-badge">ANATOMIA D'UN CABLE DE XARXA · UTP + RJ45</span>
+      <h3>Què hi ha dins del cable que connecta l'ordinador de l'aula?</h3>
+    </div>
+    <div class="mode-toggle">
+      <button type="button" class="utp-btn active" data-utp="twisted">Amb parells trenats (UTP)</button>
+      <button type="button" class="utp-btn" data-utp="straight">Sense trenar (Interferències)</button>
+    </div>
+  </div>
+
+  <p class="sim-desc" id="utp-desc">
+    <strong>Per què van trenats?</strong> En enrotllar cada parell de fils de coure en forma d'hèlix, els camps magnètics s'anul·len entre si i <strong>es bloquegen les interferències externes</strong>. A l'extrem, els 8 fils entren ordenats dins del connector transparent <strong>RJ45</strong> (estàndard <code>T568B</code>).
+  </p>
+
+  <svg viewBox="0 0 720 235" fill="none" xmlns="http://www.w3.org/2000/svg" class="utp-canvas-svg">
+    {/* 1. FUNDA EXTERNA DEL CABLE */}
+    <rect x="16" y="72" width="145" height="90" rx="12" fill="#334155" stroke="#64748b" stroke-width="2" />
+    <rect x="16" y="72" width="145" height="22" rx="8" fill="#475569" opacity="0.5" />
+    <text x="88" y="114" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="bold" font-family="sans-serif">CABLE UTP Cat6</text>
+    <text x="88" y="130" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="monospace">4 parells (8 fils)</text>
+    {/* Boca pelada */}
+    <ellipse cx="161" cy="117" rx="8" ry="44" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
+
+    {/* 2. ONES D'INTERFERÈNCIA EXTERNA */}
+    <g id="emi-waves" opacity="0.35">
+      <path d="M235 22 Q245 32 235 42 Q225 52 235 62" stroke="#ef4444" stroke-width="2" fill="none" />
+      <path d="M315 22 Q325 32 315 42 Q305 52 315 62" stroke="#ef4444" stroke-width="2" fill="none" />
+      <text x="275" y="16" text-anchor="middle" fill="#f87171" font-size="9.5" font-family="sans-serif" id="emi-label">Interferències externes (bloquejades)</text>
+    </g>
+
+    {/* 3A. GRUP DE 4 PARELLS TRENATS (MODE ACTIU PER DEFECTE) */}
+    <g id="wires-twisted">
+      {/* Parell 1: Taronja / Blanc-Taronja */}
+      <path d="M161 84 C190 70, 215 98, 245 84 C275 70, 300 98, 330 84 C360 70, 385 98, 415 84" stroke="#f97316" stroke-width="3.5" fill="none" />
+      <path d="M161 84 C190 98, 215 70, 245 84 C275 98, 300 70, 330 84 C360 98, 385 70, 415 84" stroke="#fdba74" stroke-width="2.5" stroke-dasharray="5 3" fill="none" />
+
+      {/* Parell 2: Verd / Blanc-Verd */}
+      <path d="M161 106 C190 92, 215 120, 245 106 C275 92, 300 120, 330 106 C360 92, 385 120, 415 106" stroke="#22c55e" stroke-width="3.5" fill="none" />
+      <path d="M161 106 C190 120, 215 92, 245 106 C275 120, 300 92, 330 106 C360 120, 385 92, 415 106" stroke="#86efac" stroke-width="2.5" stroke-dasharray="5 3" fill="none" />
+
+      {/* Parell 3: Blau / Blanc-Blau */}
+      <path d="M161 128 C190 114, 215 142, 245 128 C275 114, 300 142, 330 128 C360 114, 385 142, 415 128" stroke="#38bdf8" stroke-width="3.5" fill="none" />
+      <path d="M161 128 C190 142, 215 114, 245 128 C275 142, 300 114, 330 128 C360 142, 385 114, 415 128" stroke="#bae6fd" stroke-width="2.5" stroke-dasharray="5 3" fill="none" />
+
+      {/* Parell 4: Marró / Blanc-Marró */}
+      <path d="M161 150 C190 136, 215 164, 245 150 C275 136, 300 164, 330 150 C360 136, 385 164, 415 150" stroke="#a16207" stroke-width="3.5" fill="none" />
+      <path d="M161 150 C190 164, 215 136, 245 150 C275 164, 300 136, 330 150 C360 164, 385 136, 415 150" stroke="#fde68a" stroke-width="2.5" stroke-dasharray="5 3" fill="none" />
+    </g>
+
+    {/* 3B. GRUP DE FILS RECTES SENSE TRENAR (OCULT PER DEFECTE) */}
+    <g id="wires-straight" display="none">
+      <line x1="161" y1="81" x2="415" y2="81" stroke="#f97316" stroke-width="3.5" />
+      <line x1="161" y1="88" x2="415" y2="88" stroke="#fdba74" stroke-width="2.5" stroke-dasharray="5 3" />
+      <line x1="161" y1="103" x2="415" y2="103" stroke="#22c55e" stroke-width="3.5" />
+      <line x1="161" y1="110" x2="415" y2="110" stroke="#86efac" stroke-width="2.5" stroke-dasharray="5 3" />
+      <line x1="161" y1="125" x2="415" y2="125" stroke="#38bdf8" stroke-width="3.5" />
+      <line x1="161" y1="132" x2="415" y2="132" stroke="#bae6fd" stroke-width="2.5" stroke-dasharray="5 3" />
+      <line x1="161" y1="147" x2="415" y2="147" stroke="#a16207" stroke-width="3.5" />
+      <line x1="161" y1="154" x2="415" y2="154" stroke="#fde68a" stroke-width="2.5" stroke-dasharray="5 3" />
+    </g>
+
+    {/* Polsos de dades animats viatjant pel cable */}
+    <circle cx="170" cy="84" r="4" fill="#ffffff" class="data-pulse p1" />
+    <circle cx="170" cy="106" r="4" fill="#ffffff" class="data-pulse p2" />
+    <circle cx="170" cy="128" r="4" fill="#ffffff" class="data-pulse p3" />
+
+    {/* 4. CONNECTOR TRANSPARENT RJ45 (VISTA SUPERIOR AMB ELS 8 PINS T568B) */}
+    {/* Caputxó protector */}
+    <path d="M412 72 L442 62 L442 172 L412 162 Z" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+    {/* Cos de plàstic transparent RJ45 */}
+    <rect x="442" y="54" width="136" height="126" rx="10" fill="rgba(56, 189, 248, 0.14)" stroke="#38bdf8" stroke-width="2.5" />
+    {/* Pestanya de bloqueig superior */}
+    <rect x="475" y="44" width="68" height="10" rx="3" fill="rgba(56, 189, 248, 0.35)" stroke="#38bdf8" stroke-width="1.5" />
+
+    {/* Els 8 fils ordenats T568B + 8 contactes daurats */}
+    {/* Pin 1: Blanc-Taronja */}
+    <line x1="442" y1="68" x2="552" y2="68" stroke="#fdba74" stroke-width="4" stroke-dasharray="6 3" />
+    <rect x="552" y="64" width="22" height="8" rx="1.5" fill="#facc15" />
+    {/* Pin 2: Taronja */}
+    <line x1="442" y1="82" x2="552" y2="82" stroke="#f97316" stroke-width="4" />
+    <rect x="552" y="78" width="22" height="8" rx="1.5" fill="#facc15" />
+    {/* Pin 3: Blanc-Verd */}
+    <line x1="442" y1="96" x2="552" y2="96" stroke="#86efac" stroke-width="4" stroke-dasharray="6 3" />
+    <rect x="552" y="92" width="22" height="8" rx="1.5" fill="#facc15" />
+    {/* Pin 4: Blau */}
+    <line x1="442" y1="110" x2="552" y2="110" stroke="#38bdf8" stroke-width="4" />
+    <rect x="552" y="106" width="22" height="8" rx="1.5" fill="#facc15" />
+    {/* Pin 5: Blanc-Blau */}
+    <line x1="442" y1="124" x2="552" y2="124" stroke="#bae6fd" stroke-width="4" stroke-dasharray="6 3" />
+    <rect x="552" y="120" width="22" height="8" rx="1.5" fill="#facc15" />
+    {/* Pin 6: Verd */}
+    <line x1="442" y1="138" x2="552" y2="138" stroke="#22c55e" stroke-width="4" />
+    <rect x="552" y="134" width="22" height="8" rx="1.5" fill="#facc15" />
+    {/* Pin 7: Blanc-Marró */}
+    <line x1="442" y1="152" x2="552" y2="152" stroke="#fde68a" stroke-width="4" stroke-dasharray="6 3" />
+    <rect x="552" y="148" width="22" height="8" rx="1.5" fill="#facc15" />
+    {/* Pin 8: Marró */}
+    <line x1="442" y1="166" x2="552" y2="166" stroke="#a16207" stroke-width="4" />
+    <rect x="552" y="162" width="22" height="8" rx="1.5" fill="#facc15" />
+
+    {/* Etiquetes descriptives */}
+    <text x="510" y="198" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold" font-family="sans-serif">Connector RJ45 (8 pins)</text>
+    <text x="510" y="213" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="monospace">Codi colors T568B</text>
+
+    {/* 5. PORT DE XARXA DARRERE L'ORDINADOR */}
+    <rect x="602" y="66" width="102" height="102" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+    <path d="M626 94 H680 V132 H666 V142 H640 V132 H626 Z" fill="#090d16" stroke="#38bdf8" stroke-width="2" />
+    {/* LEDs verd i ambre del port de l'ordinador */}
+    <rect x="624" y="80" width="10" height="6" rx="1" fill="#4ade80" class="led-blink" />
+    <rect x="672" y="80" width="10" height="6" rx="1" fill="#facc15" class="led-blink-fast" />
+    <text x="653" y="158" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="bold" font-family="sans-serif">Port PC</text>
+  </svg>
+</div>
+
+<div class="switch-sim-box" id="switch-lab">
+  <div class="sim-top-bar">
+    <div>
+      <span class="topo-badge">SIMULADOR INTERACTIU · TRÀNSIT DE PAQUETS</span>
+      <h3>Com funciona un Switch respecte a un Hub?</h3>
+    </div>
+    <div class="mode-toggle">
+      <button type="button" class="net-btn active" data-mode="switch">Mode Switch (Intel·ligent)</button>
+      <button type="button" class="net-btn" data-mode="hub">Mode Hub (Difusió total)</button>
+    </div>
+  </div>
+
+  <p class="sim-desc" id="net-mode-desc">
+    <strong>Mode Switch:</strong> L'ordinador A envia un paquet a l'ordinador C. El <em>switch</em> consulta la seva taula interna i dirigeix el missatge <strong>exclusivament al port de C</strong>, sense saturar la resta de la xarxa.
+  </p>
+
+  <div class="sim-action-row">
+    <button type="button" id="send-packet-btn" class="send-btn">▶ Enviar paquet de dades (PC-A → PC-C)</button>
+  </div>
+
+  <svg viewBox="0 0 640 190" fill="none" xmlns="http://www.w3.org/2000/svg" class="net-canvas-svg">
+    <line x1="110" y1="95" x2="290" y2="95" stroke="#38bdf8" stroke-width="2.5" />
+    <line x1="350" y1="95" x2="530" y2="38" stroke="#475569" stroke-width="2" id="line-b" />
+    <line x1="350" y1="95" x2="530" y2="95" stroke="#38bdf8" stroke-width="2.5" id="line-c" />
+    <line x1="350" y1="95" x2="530" y2="152" stroke="#475569" stroke-width="2" id="line-d" />
+
+    <rect x="30" y="68" width="84" height="54" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+    <text x="72" y="92" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="bold" font-family="sans-serif">PC-A</text>
+    <text x="72" y="108" text-anchor="middle" fill="#38bdf8" font-size="10" font-family="monospace">Emissor</text>
+
+    <rect x="275" y="62" width="90" height="66" rx="12" fill="#0082C1" stroke="#38bdf8" stroke-width="2.5" id="central-box" />
+    <text x="320" y="92" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold" font-family="sans-serif" id="central-label">SWITCH</text>
+    <text x="320" y="109" text-anchor="middle" fill="#e0f2fe" font-size="9.5" font-family="monospace" id="central-sub">Taula MAC</text>
+
+    <rect x="526" y="16" width="84" height="44" rx="9" fill="#1e293b" stroke="#64748b" stroke-width="1.5" id="box-b" />
+    <text x="568" y="36" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="bold" font-family="sans-serif">PC-B</text>
+    <text x="568" y="50" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace" id="status-b">Inactiu</text>
+
+    <rect x="526" y="73" width="84" height="44" rx="9" fill="#1e293b" stroke="#4ade80" stroke-width="2" id="box-c" />
+    <text x="568" y="93" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="bold" font-family="sans-serif">PC-C</text>
+    <text x="568" y="107" text-anchor="middle" fill="#4ade80" font-size="9" font-family="monospace" id="status-c">Destí</text>
+
+    <rect x="526" y="130" width="84" height="44" rx="9" fill="#1e293b" stroke="#64748b" stroke-width="1.5" id="box-d" />
+    <text x="568" y="150" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="bold" font-family="sans-serif">PC-D</text>
+    <text x="568" y="164" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace" id="status-d">Inactiu</text>
+
+    <circle cx="114" cy="95" r="7" fill="#facc15" opacity="0" id="pkt-in" />
+    <circle cx="365" cy="95" r="7" fill="#facc15" opacity="0" id="pkt-b" />
+    <circle cx="365" cy="95" r="7" fill="#4ade80" opacity="0" id="pkt-c" />
+    <circle cx="365" cy="95" r="7" fill="#facc15" opacity="0" id="pkt-d" />
+  </svg>
+</div>
+
+</div>
+
+<div class="xarxes-section-card">
+
+## 4. De bits i bytes a l'adreça IP (Protocol TCP/IP)
+
+Perquè dos ordinadors de fabricants o sistemes operatius diferents es puguin entendre, necessiten parlar un mateix idioma tècnic: un **protocol de comunicació**. El conjunt de protocols estàndard d'Internet i de les xarxes locals és **TCP/IP**.
+
+### 4.1. Què són un bit i un byte?
+Abans d'entendre com s'escriu una adreça IP, cal saber com emmagatzema la informació un ordinador:
+
+<CardGrid>
+  <Card title="Bit (Binary Digit)" icon="setting">
+    És la unitat mínima d'informació informàtica. Només pot prendre dos valors: <strong><code>0</code></strong> (apagat / sense tensió) o <strong><code>1</code></strong> (encès / amb tensió).
+  </Card>
+
+  <Card title="Byte (Octet = 8 bits)" icon="puzzle">
+    És l'agrupació de <strong>8 bits consecutius</strong>. Com que cada posició val el doble que l'anterior (<code>128, 64, 32, 16, 8, 4, 2, 1</code>), amb 1 byte podem representar 256 combinacions diferents: des del <strong><code>0</code></strong> (<code>00000000</code>) fins al <strong><code>255</code></strong> (<code>11111111</code>).
+  </Card>
+</CardGrid>
+
+### 4.2. Com es forma una adreça IPv4?
+Una adreça **IPv4** està formada per **32 bits**, dividits en **4 grups d'1 byte (4 octets)** separats per punts. Per això cada número d'una adreça IP sempre està comprès entre **0 i 255** (mai pot existir una IP com `192.168.300.1`).
+
+<div class="ip-lab-box" id="ip-lab">
+  <div class="sim-top-bar">
+    <div>
+      <span class="topo-badge">SIMULADOR INTERACTIU · CONVERSIÓ BINARI → BYTE → IPv4</span>
+      <h3>Construeix una adreça IP combinant 4 bytes (32 bits)</h3>
+    </div>
+    <div class="mode-toggle">
+      <button type="button" class="ip-preset-btn" data-ip="192.168.1.25">Ex: PC Aula (192.168.1.25)</button>
+      <button type="button" class="ip-preset-btn" data-ip="255.255.255.0">Ex: Màscara (255.255.255.0)</button>
+      <button type="button" class="ip-preset-btn" data-ip="8.8.8.8">Ex: DNS Google (8.8.8.8)</button>
+    </div>
+  </div>
+
+  <p class="sim-desc">
+    Selecciona un dels <strong>4 bytes</strong> de l'adreça IP i fes clic sobre els <strong>8 bits (0 o 1)</strong> per encendre'ls o apagar-los. Observa com se sumen els valors per formar el número decimal de cada octet:
+  </p>
+
+  {/* Selector dels 4 octets (Bytes) */}
+  <div class="ip-octets-row">
+    <button type="button" class="octet-card active" data-octet="0">
+      <span class="octet-title">BYTE 1 (Octet 1)</span>
+      <span class="octet-dec" id="octet-dec-0">192</span>
+      <span class="octet-bin" id="octet-bin-0">11000000</span>
+    </button>
+    <span class="ip-dot">.</span>
+    <button type="button" class="octet-card" data-octet="1">
+      <span class="octet-title">BYTE 2 (Octet 2)</span>
+      <span class="octet-dec" id="octet-dec-1">168</span>
+      <span class="octet-bin" id="octet-bin-1">10101000</span>
+    </button>
+    <span class="ip-dot">.</span>
+    <button type="button" class="octet-card" data-octet="2">
+      <span class="octet-title">BYTE 3 (Octet 3)</span>
+      <span class="octet-dec" id="octet-dec-2">1</span>
+      <span class="octet-bin" id="octet-bin-2">00000001</span>
+    </button>
+    <span class="ip-dot">.</span>
+    <button type="button" class="octet-card" data-octet="3">
+      <span class="octet-title">BYTE 4 (Octet 4)</span>
+      <span class="octet-dec" id="octet-dec-3">25</span>
+      <span class="octet-bin" id="octet-bin-3">00011001</span>
+    </button>
+  </div>
+
+  {/* Tauler dels 8 bits del Byte seleccionat */}
+  <div class="bit-editor-panel">
+    <div class="bit-editor-header">
+      <span>Editant el <strong><span id="editing-byte-label">Byte 1</span></strong> (8 bits):</span>
+      <span class="bit-formula" id="bit-sum-formula">128 + 64 = <strong>192</strong></span>
+    </div>
+
+    <div class="bits-grid" id="bits-grid">
+      <button type="button" class="bit-cell active" data-bit="0">
+        <span class="bit-weight">128</span>
+        <span class="bit-val">1</span>
+      </button>
+      <button type="button" class="bit-cell active" data-bit="1">
+        <span class="bit-weight">64</span>
+        <span class="bit-val">1</span>
+      </button>
+      <button type="button" class="bit-cell" data-bit="2">
+        <span class="bit-weight">32</span>
+        <span class="bit-val">0</span>
+      </button>
+      <button type="button" class="bit-cell" data-bit="3">
+        <span class="bit-weight">16</span>
+        <span class="bit-val">0</span>
+      </button>
+      <button type="button" class="bit-cell" data-bit="4">
+        <span class="bit-weight">8</span>
+        <span class="bit-val">0</span>
+      </button>
+      <button type="button" class="bit-cell" data-bit="5">
+        <span class="bit-weight">4</span>
+        <span class="bit-val">0</span>
+      </button>
+      <button type="button" class="bit-cell" data-bit="6">
+        <span class="bit-weight">2</span>
+        <span class="bit-val">0</span>
+      </button>
+      <button type="button" class="bit-cell" data-bit="7">
+        <span class="bit-weight">1</span>
+        <span class="bit-val">0</span>
+      </button>
+    </div>
+
+    <div class="ip-summary-bar">
+      <div>
+        <span class="stat-label">Adreça IP resultant (Decimal)</span>
+        <div class="ip-result-dec" id="full-ip-dec">192.168.1.25</div>
+      </div>
+      <div>
+        <span class="stat-label">Adreça IP real (32 bits binaris)</span>
+        <div class="ip-result-bin" id="full-ip-bin">11000000.10101000.00000001.00011001</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+### 4.3. Paràmetres de configuració d'una xarxa TCP/IP
+
+| Concepte clau | Funció dins de la xarxa | Exemple pràctic |
+| :--- | :--- | :--- |
+| **Adreça IP** | Identificador numèric de 4 bytes (32 bits) únic per a cada dispositiu connectat a la xarxa. | `192.168.1.25` (IPv4 privada) |
+| **Màscara de subxarxa** | Indica quins bytes identifiquen la xarxa i quins identifiquen cada ordinador concret. | `255.255.255.0` |
+| **Porta d'enllaç (*Gateway*)** | És l'adreça IP del **router** que permet sortir de la xarxa local cap a Internet. | `192.168.1.1` |
+| **Servidor DNS** | Tradueix els noms de domini comprensibles per les persones a les seves adreces IP numèriques. | `1.1.1.1` o `8.8.8.8` |
+
+### 4.4. Classes de xarxes (A, B i C) i Màscara de subxarxa
+
+La **màscara de subxarxa** funciona com una plantilla que divideix els 4 bytes d'una adreça IP en dues parts:
+- Els bytes amb valor **`255`** (tots els bits a `1`) indiquen la **part de Xarxa** (com el *nom del carrer*: ha de ser idèntic en tots els ordinadors d'aquella xarxa).
+- Els bytes amb valor **`0`** (tots els bits a `0`) indiquen la **part de Host** (com el *número de porta*: identifica cada ordinador individual).
+
+| Classe de xarxa | Primer byte (IP) | Màscara per defecte | Estructura (Xarxa vs. Host) | Capacitat aproximada |
+| :--- | :--- | :--- | :--- | :--- |
+| **Classe A** | `1` – `126` | `255.0.0.0` | **1 byte Xarxa** · 3 bytes Host | ~16,7 milions d'equips (grans operadors) |
+| **Classe B** | `128` – `191` | `255.255.0.0` | **2 bytes Xarxa** · 2 bytes Host | ~65.534 equips (universitats, grans empreses) |
+| **Classe C** | `192` – `223` | `255.255.255.0` | **3 bytes Xarxa** · 1 byte Host | **254 equips** (xarxes domèstiques i aules) |
+
+<div class="subnet-lab-box" id="subnet-lab">
+  <div class="sim-top-bar">
+    <div>
+      <span class="topo-badge">SIMULADOR INTERACTIU · CLASSES A, B, C I MÀSCARA</span>
+      <h3>Comprova si dos ordinadors pertanyen a la mateixa xarxa</h3>
+    </div>
+    <div class="mode-toggle">
+      <button type="button" class="class-btn" data-netclass="A">Classe A (255.0.0.0)</button>
+      <button type="button" class="class-btn" data-netclass="B">Classe B (255.255.0.0)</button>
+      <button type="button" class="class-btn active" data-netclass="C">Classe C (255.255.255.0)</button>
+    </div>
+  </div>
+
+  <p class="sim-desc" id="class-desc">
+    <strong>Classe C (Xarxa domèstica / Aula):</strong> La màscara <code>255.255.255.0</code> obliga que els <strong>3 primers bytes</strong> (en blau) siguin iguals. Només l'últim byte (en verd) pot canviar per identificar fins a 254 dispositius diferents.
+  </p>
+
+  {/* Visualització de la Màscara seleccionada */}
+  <div class="mask-visual-strip">
+    <span class="mask-label">MÀSCARA ACTIVA:</span>
+    <div class="mask-bytes" id="mask-bytes-display">
+      <span class="m-byte net">255 <small>(Xarxa)</small></span>
+      <span class="m-dot">.</span>
+      <span class="m-byte net">255 <small>(Xarxa)</small></span>
+      <span class="m-dot">.</span>
+      <span class="m-byte net">255 <small>(Xarxa)</small></span>
+      <span class="m-dot">.</span>
+      <span class="m-byte host">0 <small>(Host)</small></span>
+    </div>
+  </div>
+
+  {/* Comparador de 2 PCs editables */}
+  <div class="pcs-compare-grid">
+    <div class="pc-ip-card">
+      <div class="pc-card-head">
+        <strong>💻 Ordinador 1 (PC-Aula-01)</strong>
+        <span class="pc-tag">Referència</span>
+      </div>
+      <div class="ip-inputs-row" id="pc1-inputs">
+        <input type="number" min="1" max="223" value="192" class="ip-num-input net-part" data-pc="1" data-idx="0" />
+        <span>.</span>
+        <input type="number" min="0" max="255" value="168" class="ip-num-input net-part" data-pc="1" data-idx="1" />
+        <span>.</span>
+        <input type="number" min="0" max="255" value="1" class="ip-num-input net-part" data-pc="1" data-idx="2" />
+        <span>.</span>
+        <input type="number" min="1" max="254" value="10" class="ip-num-input host-part" data-pc="1" data-idx="3" />
+      </div>
+      <div class="pc-breakdown" id="pc1-breakdown">
+        Xarxa: <strong>192.168.1</strong> · Host: <strong>.10</strong>
+      </div>
+    </div>
+
+    <div class="pc-ip-card">
+      <div class="pc-card-head">
+        <strong>💻 Ordinador 2 (PC-Aula-02)</strong>
+        <span class="pc-tag">Modifica els números</span>
+      </div>
+      <div class="ip-inputs-row" id="pc2-inputs">
+        <input type="number" min="1" max="223" value="192" class="ip-num-input net-part" data-pc="2" data-idx="0" />
+        <span>.</span>
+        <input type="number" min="0" max="255" value="168" class="ip-num-input net-part" data-pc="2" data-idx="1" />
+        <span>.</span>
+        <input type="number" min="0" max="255" value="1" class="ip-num-input net-part" data-pc="2" data-idx="2" />
+        <span>.</span>
+        <input type="number" min="1" max="254" value="25" class="ip-num-input host-part" data-pc="2" data-idx="3" />
+      </div>
+      <div class="pc-breakdown" id="pc2-breakdown">
+        Xarxa: <strong>192.168.1</strong> · Host: <strong>.25</strong>
+      </div>
+    </div>
+  </div>
+
+  {/* Resultat del diagnòstic de xarxa */}
+  <div class="subnet-verdict ok" id="subnet-verdict">
+    <span class="verdict-icon">✓</span>
+    <div id="verdict-text">
+      <strong>Connexió directa possible!</strong> Tots dos equips comparteixen la mateixa part de xarxa (<code>192.168.1</code>) i tenen identificadors de host diferents (<code>.10</code> i <code>.25</code>).
+    </div>
+  </div>
+</div>
+</div>
+
+<script>{`
+  function initXarxesLabs() {
+    // --- 1. LAB CABLE UTP + RJ45 ---
+    const utpBtns = document.querySelectorAll('.utp-btn');
+    const wiresTwisted = document.getElementById('wires-twisted');
+    const wiresStraight = document.getElementById('wires-straight');
+    const emiWaves = document.getElementById('emi-waves');
+    const emiLabel = document.getElementById('emi-label');
+    const utpDesc = document.getElementById('utp-desc');
+    const pulses = document.querySelectorAll('.data-pulse');
+
+    if (utpBtns.length && wiresTwisted && wiresStraight) {
+      utpBtns.forEach((btn) => {
+        btn.onclick = () => {
+          utpBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const mode = btn.getAttribute('data-utp');
+
+          if (mode === 'twisted') {
+            wiresTwisted.setAttribute('display', 'inline');
+            wiresStraight.setAttribute('display', 'none');
+            if (emiWaves) emiWaves.setAttribute('opacity', '0.35');
+            if (emiLabel) {
+              emiLabel.textContent = 'Interferències externes (bloquejades)';
+              emiLabel.setAttribute('fill', '#94a3b8');
+            }
+            pulses.forEach((p) => p.setAttribute('fill', '#ffffff'));
+            if (utpDesc) {
+              utpDesc.innerHTML = '<strong>Per què van trenats?</strong> En enrotllar cada parell de fils de coure en forma d\\'hèlix, els camps magnètics s\\'anul·len entre si i <strong>es bloquegen les interferències externes</strong>. A l\\'extrem, els 8 fils entren ordenats dins del connector transparent <strong>RJ45</strong> (estàndard <code>T568B</code>).';
+            }
+          } else {
+            wiresTwisted.setAttribute('display', 'none');
+            wiresStraight.setAttribute('display', 'inline');
+            if (emiWaves) emiWaves.setAttribute('opacity', '1');
+            if (emiLabel) {
+              emiLabel.textContent = '⚠ Soroll electromagnètic: pèrdua de paquets!';
+              emiLabel.setAttribute('fill', '#f87171');
+            }
+            pulses.forEach((p) => p.setAttribute('fill', '#ef4444'));
+            if (utpDesc) {
+              utpDesc.innerHTML = '<strong>Què passaria sense trenar?</strong> Si els fils anessin paral·lels sense enrotllar-se, els cables elèctrics propers induirien <strong>interferències electromagnètiques (EMI)</strong> i les dades arribarien corruptes al port de l\\'ordinador.';
+            }
+          }
+        };
+      });
+    }
+
+    // --- 2. LAB SWITCH VS HUB ---
+    const modeBtns = document.querySelectorAll('.net-btn');
+    const sendBtn = document.getElementById('send-packet-btn');
+    const desc = document.getElementById('net-mode-desc');
+    const centralLabel = document.getElementById('central-label');
+    const centralSub = document.getElementById('central-sub');
+    const centralBox = document.getElementById('central-box');
+
+    const lineB = document.getElementById('line-b');
+    const lineD = document.getElementById('line-d');
+    const statusB = document.getElementById('status-b');
+    const statusC = document.getElementById('status-c');
+    const statusD = document.getElementById('status-d');
+
+    const pktIn = document.getElementById('pkt-in');
+    const pktB = document.getElementById('pkt-b');
+    const pktC = document.getElementById('pkt-c');
+    const pktD = document.getElementById('pkt-d');
+
+    if (sendBtn && pktIn) {
+      let currentMode = 'switch';
+      let animating = false;
+
+      modeBtns.forEach((btn) => {
+        btn.onclick = () => {
+          if (animating) return;
+          modeBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentMode = btn.getAttribute('data-mode');
+
+          if (currentMode === 'switch') {
+            centralLabel.textContent = 'SWITCH';
+            centralSub.textContent = 'Taula MAC';
+            centralBox.setAttribute('fill', '#0082C1');
+            lineB.setAttribute('stroke', '#475569');
+            lineD.setAttribute('stroke', '#475569');
+            desc.innerHTML = '<strong>Mode Switch:</strong> L\\'ordinador A envia un paquet a l\\'ordinador C. El <em>switch</em> consulta la seva taula interna i dirigeix el missatge <strong>exclusivament al port de C</strong>, sense saturar la resta de la xarxa.';
+          } else {
+            centralLabel.textContent = 'HUB';
+            centralSub.textContent = 'Repetidor';
+            centralBox.setAttribute('fill', '#b45309');
+            lineB.setAttribute('stroke', '#f59e0b');
+            lineD.setAttribute('stroke', '#f59e0b');
+            desc.innerHTML = '<strong>Mode Hub:</strong> El concentrador no sap on és C, així que <strong>reenvia una còpia del paquet a tots els ports</strong>. PC-B i PC-D reben dades que no són per a ells i les han de descartar.';
+          }
+        };
+      });
+
+      sendBtn.onclick = () => {
+        if (animating) return;
+        animating = true;
+        sendBtn.disabled = true;
+
+        statusB.textContent = 'Inactiu';
+        statusC.textContent = 'Esperant...';
+        statusD.textContent = 'Inactiu';
+
+        let start = null;
+        const durationPhase1 = 650;
+        const durationPhase2 = 750;
+
+        function step(ts) {
+          if (!start) start = ts;
+          const elapsed = ts - start;
+
+          if (elapsed <= durationPhase1) {
+            const t = elapsed / durationPhase1;
+            pktIn.setAttribute('opacity', '1');
+            pktIn.setAttribute('cx', 114 + t * (275 - 114));
+            requestAnimationFrame(step);
+          } else if (elapsed <= durationPhase1 + durationPhase2) {
+            pktIn.setAttribute('opacity', '0');
+            const t = (elapsed - durationPhase1) / durationPhase2;
+
+            pktC.setAttribute('opacity', '1');
+            pktC.setAttribute('cx', 365 + t * (526 - 365));
+            pktC.setAttribute('cy', 95);
+
+            if (currentMode === 'hub') {
+              pktB.setAttribute('opacity', '1');
+              pktB.setAttribute('cx', 365 + t * (526 - 365));
+              pktB.setAttribute('cy', 95 + t * (38 - 95));
+
+              pktD.setAttribute('opacity', '1');
+              pktD.setAttribute('cx', 365 + t * (526 - 365));
+              pktD.setAttribute('cy', 95 + t * (152 - 95));
+            }
+            requestAnimationFrame(step);
+          } else {
+            pktB.setAttribute('opacity', '0');
+            pktC.setAttribute('opacity', '0');
+            pktD.setAttribute('opacity', '0');
+
+            statusC.textContent = '✓ Rebut!';
+            if (currentMode === 'hub') {
+              statusB.textContent = '✕ Descartat';
+              statusD.textContent = '✕ Descartat';
+            }
+
+            animating = false;
+            sendBtn.disabled = false;
+          }
+        }
+
+        requestAnimationFrame(step);
+      };
+    }
+
+    // --- 3. LAB BITS, BYTES I ADREÇA IP ---
+    const weights = [128, 64, 32, 16, 8, 4, 2, 1];
+    let octets = [192, 168, 1, 25];
+    let activeOctet = 0;
+
+    const octetCards = document.querySelectorAll('.octet-card');
+    const bitCells = document.querySelectorAll('.bit-cell');
+    const presetBtns = document.querySelectorAll('.ip-preset-btn');
+    const editingLabel = document.getElementById('editing-byte-label');
+    const sumFormula = document.getElementById('bit-sum-formula');
+    const fullIpDec = document.getElementById('full-ip-dec');
+    const fullIpBin = document.getElementById('full-ip-bin');
+
+    function toBin8(num) {
+      return num.toString(2).padStart(8, '0');
+    }
+
+    function renderIpLab() {
+      if (!editingLabel || !sumFormula) return;
+
+      octets.forEach((val, idx) => {
+        const decEl = document.getElementById('octet-dec-' + idx);
+        const binEl = document.getElementById('octet-bin-' + idx);
+        if (decEl) decEl.textContent = val;
+        if (binEl) binEl.textContent = toBin8(val);
+      });
+
+      octetCards.forEach((card, idx) => {
+        card.classList.toggle('active', idx === activeOctet);
+      });
+
+      const currentVal = octets[activeOctet];
+      const binStr = toBin8(currentVal);
+      const activeWeights = [];
+
+      bitCells.forEach((cell, bitIdx) => {
+        const isOne = binStr[bitIdx] === '1';
+        cell.classList.toggle('active', isOne);
+        const valSpan = cell.querySelector('.bit-val');
+        if (valSpan) valSpan.textContent = isOne ? '1' : '0';
+        if (isOne) activeWeights.push(weights[bitIdx]);
+      });
+
+      editingLabel.textContent = 'Byte ' + (activeOctet + 1);
+      if (activeWeights.length === 0) {
+        sumFormula.innerHTML = 'Cap bit encès = <strong>0</strong>';
+      } else {
+        sumFormula.innerHTML = activeWeights.join(' + ') + ' = <strong>' + currentVal + '</strong>';
+      }
+
+      if (fullIpDec) fullIpDec.textContent = octets.join('.');
+      if (fullIpBin) fullIpBin.textContent = octets.map(toBin8).join('.');
+    }
+
+    if (octetCards.length && bitCells.length) {
+      octetCards.forEach((card) => {
+        card.onclick = () => {
+          activeOctet = parseInt(card.getAttribute('data-octet'), 10);
+          renderIpLab();
+        };
+      });
+
+      bitCells.forEach((cell) => {
+        cell.onclick = () => {
+          const bitIdx = parseInt(cell.getAttribute('data-bit'), 10);
+          const weight = weights[bitIdx];
+          octets[activeOctet] = octets[activeOctet] ^ weight;
+          renderIpLab();
+        };
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.onclick = () => {
+          const parts = btn.getAttribute('data-ip').split('.').map(Number);
+          if (parts.length === 4) {
+            octets = parts;
+            renderIpLab();
+          }
+        };
+      });
+
+      renderIpLab();
+    }
+
+    // --- 4. LAB CLASSES A, B, C I MÀSCARA DE SUBXARXA ---
+    const classBtns = document.querySelectorAll('.class-btn');
+    const classDesc = document.getElementById('class-desc');
+    const maskDisplay = document.getElementById('mask-bytes-display');
+    const ipInputs = document.querySelectorAll('.ip-num-input');
+    const pc1Breakdown = document.getElementById('pc1-breakdown');
+    const pc2Breakdown = document.getElementById('pc2-breakdown');
+    const verdictBox = document.getElementById('subnet-verdict');
+    const verdictText = document.getElementById('verdict-text');
+
+    if (classBtns.length && ipInputs.length) {
+      let netBytesCount = 3; // Classe C per defecte
+      let pc1 = [192, 168, 1, 10];
+      let pc2 = [192, 168, 1, 25];
+
+      const classConfigs = {
+        A: {
+          netBytes: 1,
+          p1: [10, 0, 5, 12],
+          p2: [10, 42, 8, 99],
+          desc: '<strong>Classe A (Grans xarxes):</strong> La màscara <code>255.0.0.0</code> només fixa el <strong>1r byte</strong> (en blau) com a xarxa. Els altres 3 bytes (en verd) són lliures per a més de 16 milions de dispositius.'
+        },
+        B: {
+          netBytes: 2,
+          p1: [172, 16, 10, 5],
+          p2: [172, 16, 20, 8],
+          desc: '<strong>Classe B (Xarxes mitjanes / Campus):</strong> La màscara <code>255.255.0.0</code> fixa els <strong>2 primers bytes</strong> (en blau) com a xarxa i deixa 2 bytes lliures per a 65.534 dispositius.'
+        },
+        C: {
+          netBytes: 3,
+          p1: [192, 168, 1, 10],
+          p2: [192, 168, 1, 25],
+          desc: '<strong>Classe C (Xarxa domèstica / Aula):</strong> La màscara <code>255.255.255.0</code> obliga que els <strong>3 primers bytes</strong> (en blau) siguin iguals. Només l\\'últim byte (en verd) pot canviar per identificar fins a 254 dispositius.'
+        }
+      };
+
+      function updateSubnetLab() {
+        // Actualitza la tira visual de la màscara
+        if (maskDisplay) {
+          const parts = [];
+          for (let i = 0; i < 4; i++) {
+            if (i < netBytesCount) {
+              parts.push('<span class="m-byte net">255 <small>(Xarxa)</small></span>');
+            } else {
+              parts.push('<span class="m-byte host">0 <small>(Host)</small></span>');
+            }
+            if (i < 3) parts.push('<span class="m-dot">.</span>');
+          }
+          maskDisplay.innerHTML = parts.join('');
+        }
+
+        // Actualitza colors i valors dels inputs
+        ipInputs.forEach((inp) => {
+          const pc = inp.getAttribute('data-pc');
+          const idx = parseInt(inp.getAttribute('data-idx'), 10);
+          inp.value = pc === '1' ? pc1[idx] : pc2[idx];
+          inp.classList.toggle('net-part', idx < netBytesCount);
+          inp.classList.toggle('host-part', idx >= netBytesCount);
+        });
+
+        const net1 = pc1.slice(0, netBytesCount).join('.');
+        const host1 = '.' + pc1.slice(netBytesCount).join('.');
+        const net2 = pc2.slice(0, netBytesCount).join('.');
+        const host2 = '.' + pc2.slice(netBytesCount).join('.');
+
+        if (pc1Breakdown) pc1Breakdown.innerHTML = 'Xarxa: <strong class="txt-net">' + net1 + '</strong> · Host: <strong class="txt-host">' + host1 + '</strong>';
+        if (pc2Breakdown) pc2Breakdown.innerHTML = 'Xarxa: <strong class="txt-net">' + net2 + '</strong> · Host: <strong class="txt-host">' + host2 + '</strong>';
+
+        // Comprova si estan a la mateixa xarxa i si no tenen IP duplicada
+        const sameNetwork = net1 === net2;
+        const sameHost = host1 === host2;
+        const iconEl = verdictBox ? verdictBox.querySelector('.verdict-icon') : null;
+
+        if (!sameNetwork) {
+          if (verdictBox) verdictBox.className = 'subnet-verdict err';
+          if (iconEl) iconEl.textContent = '✕';
+          if (verdictText) {
+            verdictText.innerHTML = '<strong>Xarxes diferents (Sense connexió directa):</strong> L\\'ordinador 1 pertany a la xarxa <code>' + net1 + '</code> i l\\'ordinador 2 a la xarxa <code>' + net2 + '</code>. Necessiten un <strong>Router</strong> per comunicar-se.';
+          }
+        } else if (sameHost) {
+          if (verdictBox) verdictBox.className = 'subnet-verdict warn';
+          if (iconEl) iconEl.textContent = '⚠';
+          if (verdictText) {
+            verdictText.innerHTML = '<strong>Conflicte d\\'adreça IP!</strong> Tots dos equips estan a la xarxa <code>' + net1 + '</code> però tenen exactament el mateix identificador de host (<code>' + host1 + '</code>).';
+          }
+        } else {
+          if (verdictBox) verdictBox.className = 'subnet-verdict ok';
+          if (iconEl) iconEl.textContent = '✓';
+          if (verdictText) {
+            verdictText.innerHTML = '<strong>Connexió directa possible!</strong> Tots dos equips comparteixen la mateixa part de xarxa (<code>' + net1 + '</code>) i tenen identificadors de host diferents (<code>' + host1 + '</code> i <code>' + host2 + '</code>).';
+          }
+        }
+      }
+
+      classBtns.forEach((btn) => {
+        btn.onclick = () => {
+          classBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const cls = btn.getAttribute('data-netclass');
+          const cfg = classConfigs[cls];
+          if (cfg) {
+            netBytesCount = cfg.netBytes;
+            pc1 = [...cfg.p1];
+            pc2 = [...cfg.p2];
+            if (classDesc) classDesc.innerHTML = cfg.desc;
+            updateSubnetLab();
+          }
+        };
+      });
+
+      ipInputs.forEach((inp) => {
+        inp.oninput = () => {
+          let val = parseInt(inp.value, 10);
+          if (isNaN(val)) val = 0;
+          if (val < 0) val = 0;
+          if (val > 255) val = 255;
+          const pc = inp.getAttribute('data-pc');
+          const idx = parseInt(inp.getAttribute('data-idx'), 10);
+          if (pc === '1') pc1[idx] = val;
+          else pc2[idx] = val;
+          updateSubnetLab();
+        };
+      });
+
+      updateSubnetLab();
+    }
+  }
+
+  initXarxesLabs();
+  document.addEventListener('astro:page-load', initXarxesLabs);
+`}</script>
+
+<style is:global>{`
+  :root {
+    --sl-content-width: 100% !important;
+  }
+  .sl-markdown-content > * {
+    max-width: 100% !important;
+  }
+
+  .xarxes-intro-banner {
+    padding: 1.25rem 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid #38bdf8;
+    background: rgba(15, 23, 42, 0.55);
+    margin-bottom: 1.75rem;
+  }
+  :root[data-theme='light'] .xarxes-intro-banner {
+    background: rgba(241, 245, 249, 0.9);
+  }
+  .xarxes-intro-banner p {
+    margin: 0 !important;
+    font-size: 1.02rem;
+    line-height: 1.6;
+  }
+
+  .xarxes-section-card {
+    padding: 1.75rem 2rem;
+    margin-bottom: 2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    background: rgba(15, 23, 42, 0.35);
+  }
+  :root[data-theme='light'] .xarxes-section-card {
+    background: rgba(248, 250, 252, 0.85);
+    border-color: rgba(0, 130, 193, 0.25);
+  }
+  .xarxes-section-card > h2:first-child {
+    margin-top: 0 !important;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  }
+
+  /* Graelles de topologies i maquinari */
+  .topo-grid,
+  .hw-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem !important;
+  }
+  .topo-card,
+  .hw-card {
+    padding: 1.25rem;
+    border-radius: 14px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    background: rgba(15, 23, 42, 0.6);
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  :root[data-theme='light'] .topo-card,
+  :root[data-theme='light'] .hw-card {
+    background: #ffffff;
+  }
+  .topo-badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: rgba(0, 130, 193, 0.2);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+  .topo-card h3,
+  .hw-card h3 {
+    margin: 0.55rem 0 0.5rem 0 !important;
+    font-size: 1.1rem !important;
+  }
+  .topo-svg {
+    width: 100%;
+    max-height: 145px;
+    margin: 0.4rem 0;
+  }
+  .topo-card p,
+  .hw-card p {
+    margin: 0.4rem 0 0 0 !important;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+  }
+  :root[data-theme='light'] .topo-card p,
+  :root[data-theme='light'] .hw-card p {
+    color: #334155;
+  }
+
+  /* Capsa d'il·lustració SVG sota cada component de maquinari */
+  .hw-svg-box {
+    margin-top: 0.9rem !important;
+    padding: 0.6rem;
+    border-radius: 10px;
+    background: rgba(9, 13, 22, 0.7);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .hw-svg {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+  }
+
+  /* Animacions SVG */
+  .ring-spin {
+    transform-origin: 110px 70px;
+    animation: spinRing 18s linear infinite;
+  }
+  @keyframes spinRing {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .wifi-wave-1 { animation: wifiPulse 2.2s infinite ease-in-out; }
+  .wifi-wave-2 { animation: wifiPulse 2.2s infinite ease-in-out 0.35s; }
+  .wifi-wave-3 { animation: wifiPulse 2.2s infinite ease-in-out 0.7s; }
+  @keyframes wifiPulse {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 1; }
+  }
+
+  /* Contenidors de tots els simuladors */
+  .switch-sim-box,
+  .utp-explorer-box,
+  .ip-lab-box,
+  .subnet-lab-box {
+    margin: 1.5rem 0 !important;
+    padding: 1.35rem;
+    border-radius: 14px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(9, 13, 22, 0.75);
+  }
+  :root[data-theme='light'] .switch-sim-box,
+  :root[data-theme='light'] .utp-explorer-box,
+  :root[data-theme='light'] .ip-lab-box,
+  :root[data-theme='light'] .subnet-lab-box {
+    background: #f1f5f9;
+  }
+  .sim-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 !important;
+  }
+  .sim-top-bar h3 {
+    margin: 0.4rem 0 0 0 !important;
+    font-size: 1.1rem !important;
+  }
+
+  /* Botons alineats i de la mateixa mida a tots els simuladors */
+  .mode-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 !important;
+  }
+  .mode-toggle > * {
+    margin: 0 !important;
+  }
+  .net-btn,
+  .utp-btn,
+  .ip-preset-btn,
+  .class-btn {
+    margin: 0 !important;
+    padding: 0.5rem 0.85rem !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(148, 163, 184, 0.35) !important;
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    font-size: 0.8rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .net-btn:hover,
+  .utp-btn:hover,
+  .ip-preset-btn:hover,
+  .class-btn:hover {
+    border-color: #38bdf8 !important;
+  }
+  .ip-preset-btn:hover {
+    background: #0082C1 !important;
+    color: #ffffff !important;
+  }
+  .net-btn.active,
+  .utp-btn.active,
+  .class-btn.active {
+    background: #0082C1 !important;
+    border-color: #38bdf8 !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+  }
+
+  .sim-desc {
+    margin: 0.85rem 0 !important;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .sim-action-row {
+    margin-bottom: 0.75rem !important;
+  }
+  .send-btn {
+    margin: 0 !important;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #4ade80;
+    background: rgba(34, 197, 94, 0.18);
+    color: #4ade80;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .send-btn:hover:not(:disabled) {
+    background: rgba(34, 197, 94, 0.3);
+  }
+  .send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .net-canvas-svg,
+  .utp-canvas-svg {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+  }
+
+  /* Animació dels polsos de dades i LEDs del port RJ45 */
+  .data-pulse {
+    animation: travelWire 2.2s linear infinite;
+  }
+  .data-pulse.p2 { animation-delay: 0.6s; }
+  .data-pulse.p3 { animation-delay: 1.2s; }
+
+  @keyframes travelWire {
+    0% { transform: translateX(0); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateX(250px); opacity: 0; }
+  }
+
+  .led-blink {
+    animation: blinkLed 1.5s infinite alternate;
+  }
+  .led-blink-fast {
+    animation: blinkLed 0.45s infinite alternate;
+  }
+  @keyframes blinkLed {
+    0% { opacity: 0.35; }
+    100% { opacity: 1; }
+  }
+
+  /* Simulador Bits, Bytes i IPv4 */
+  .ip-octets-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 1rem 0 !important;
+  }
+  .octet-card {
+    flex: 1;
+    margin: 0 !important;
+    padding: 0.75rem 0.5rem !important;
+    border-radius: 12px !important;
+    border: 2px solid rgba(148, 163, 184, 0.3) !important;
+    background: #1e293b !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .octet-card.active {
+    border-color: #38bdf8 !important;
+    background: rgba(0, 130, 193, 0.25) !important;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+  }
+  .octet-title {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+  }
+  .octet-dec {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #f8fafc;
+    font-family: monospace;
+  }
+  .octet-card.active .octet-dec {
+    color: #38bdf8;
+  }
+  .octet-bin {
+    font-size: 0.75rem;
+    font-family: monospace;
+    color: #4ade80;
+  }
+  .ip-dot {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #38bdf8;
+    margin: 0 !important;
+  }
+
+  .bit-editor-panel {
+    padding: 1rem 1.15rem;
+    border-radius: 12px;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    margin: 0 !important;
+  }
+  .bit-editor-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    margin-bottom: 0.85rem !important;
+  }
+  .bit-formula {
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    font-family: monospace;
+    font-size: 0.88rem;
+  }
+
+  .bits-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin: 0 !important;
+  }
+  .bit-cell {
+    margin: 0 !important;
+    padding: 0.55rem 0.25rem !important;
+    border-radius: 9px !important;
+    border: 1px solid rgba(148, 163, 184, 0.35) !important;
+    background: #1e293b !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .bit-cell:hover {
+    border-color: #38bdf8 !important;
+  }
+  .bit-cell.active {
+    background: #0082C1 !important;
+    border-color: #38bdf8 !important;
+  }
+  .bit-weight {
+    font-size: 0.72rem;
+    font-family: monospace;
+    color: #94a3b8;
+  }
+  .bit-cell.active .bit-weight {
+    color: #e0f2fe;
+  }
+  .bit-val {
+    font-size: 1.2rem;
+    font-weight: 800;
+    font-family: monospace;
+    color: #64748b;
+  }
+  .bit-cell.active .bit-val {
+    color: #ffffff;
+  }
+
+  .ip-summary-bar {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 1rem;
+    margin-top: 1rem !important;
+    padding-top: 0.85rem;
+    border-top: 1px solid #1e293b;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #94a3b8;
+  }
+  .ip-result-dec {
+    font-size: 1.2rem;
+    font-weight: 800;
+    font-family: monospace;
+    color: #38bdf8;
+    margin-top: 0.15rem !important;
+  }
+  .ip-result-bin {
+    font-size: 0.92rem;
+    font-weight: 600;
+    font-family: monospace;
+    color: #4ade80;
+    margin-top: 0.25rem !important;
+    word-break: break-all;
+  }
+
+  /* Simulador Classes A, B, C i Màscara de subxarxa */
+  .mask-visual-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    margin-bottom: 1rem !important;
+  }
+  .mask-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+  }
+  .mask-bytes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 !important;
+  }
+  .m-byte {
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin: 0 !important;
+  }
+  .m-byte small {
+    font-weight: 400;
+    font-size: 0.72rem;
+  }
+  .m-byte.net {
+    background: rgba(0, 130, 193, 0.28);
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+  }
+  .m-byte.host {
+    background: rgba(34, 197, 94, 0.2);
+    border: 1px solid #4ade80;
+    color: #4ade80;
+  }
+  .m-dot {
+    font-weight: 900;
+    color: #64748b;
+    margin: 0 !important;
+  }
+
+  .pcs-compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 !important;
+  }
+  .pc-ip-card {
+    padding: 1rem;
+    border-radius: 12px;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    margin: 0 !important;
+  }
+  .pc-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.7rem !important;
+    font-size: 0.92rem;
+    color: #f8fafc;
+  }
+  .pc-tag {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 5px;
+    background: rgba(148, 163, 184, 0.15);
+    color: #94a3b8;
+  }
+  .ip-inputs-row {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 !important;
+  }
+  .ip-inputs-row span {
+    font-weight: 900;
+    color: #64748b;
+    margin: 0 !important;
+  }
+  .ip-num-input {
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0.45rem 0.25rem;
+    border-radius: 8px;
+    text-align: center;
+    font-family: monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    background: #1e293b;
+    color: #ffffff;
+  }
+  .ip-num-input.net-part {
+    border: 2px solid #38bdf8;
+    background: rgba(0, 130, 193, 0.22);
+  }
+  .ip-num-input.host-part {
+    border: 2px solid #4ade80;
+    background: rgba(34, 197, 94, 0.16);
+  }
+  .pc-breakdown {
+    margin-top: 0.65rem !important;
+    font-size: 0.82rem;
+    color: #94a3b8;
+  }
+  .txt-net { color: #38bdf8; }
+  .txt-host { color: #4ade80; }
+
+  .subnet-verdict {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 1rem !important;
+    padding: 0.9rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .subnet-verdict.ok {
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid #4ade80;
+    color: #dcfce7;
+  }
+  .subnet-verdict.err {
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid #f87171;
+    color: #fee2e2;
+  }
+  .subnet-verdict.warn {
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid #fbbf24;
+    color: #fef3c7;
+  }
+  .verdict-icon {
+    font-size: 1.35rem;
+    font-weight: 900;
+    margin: 0 !important;
+  }
+
+  .xarxes-section-card table {
+    width: 100%;
+    display: table;
+  }
+
+  @media (max-width: 960px) {
+    .topo-grid,
+    .hw-grid,
+    .pcs-compare-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .xarxes-section-card {
+      padding: 1.25rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .bits-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .ip-octets-row {
+      flex-wrap: wrap;
+    }
+    .ip-dot {
+      display: none;
+    }
+    .ip-summary-bar {
+      grid-template-columns: 1fr;
+    }
+  }
+`}</style>
