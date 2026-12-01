@@ -45,9 +45,24 @@ export default defineConfig({
               link: '/4eso/',
               icon: 'laptop',
               items: [
+                { label: 'Presentació del curs', link: '/4eso/' },
+
                 {
-                  label: '4t ESO - Programació i Robòtica',
-                  items: [{ autogenerate: { directory: '4eso' } }],
+                  label: 'Mòdul: VideoMapping',
+                  collapsed: true,
+                  items: [{ autogenerate: { directory: '4eso/videomapping' } }],
+                },
+                
+                {
+                  label: 'Mòdul: Vídeo digital',
+                  collapsed: true,
+                  items: [{ autogenerate: { directory: '4eso/video' } }],
+                },
+                
+                {
+                  label: 'Mòdul: Xarxes informàtiques',
+                  collapsed: true,
+                  items: [{ autogenerate: { directory: '4eso/xarxes' } }],
                 },
               ],
             },
