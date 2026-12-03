@@ -5,6 +5,8 @@ description: Guia pas a pas per investigar, crear la teva pròpia eina de projec
 
 import VisualsVideoMapping from '../../../../components/VisualsVideoMapping.astro';
 import { LinkCard, Card, Aside } from '@astrojs/starlight/components';
+import Simulador3DMapping from '../../../../components/Simulador3DMapping.astro';
+import Simulador3DMapping2 from '../../../../components/Simulador3DMapping2.astro';
 
 <div class="vm-intro-banner">
   <p>
@@ -46,6 +48,8 @@ Fes clic a l'enllaç superior (**«Obrir Google Docs — Sessió 1»**) o accede
     </div>
   </div>
 </div>
+
+<Simulador3DMapping />
 
 **2. Investiga el concepte i el programari gratuït**
 - **Definició:** Cerca què és el *videomapping* (o *projection mapping*) i explica amb les teves paraules en 3 o 4 línies en què es diferencia d'una projecció de cinema tradicional sobre una pantalla plana.
@@ -148,8 +152,14 @@ Obre el **Google Docs de la Sessió 2**, enganxa el teu prompt inicial, anota le
 2. Arrossega la finestra del navegador amb la teva app cap a la pantalla del projector i prem **`F11`** per posar-la a pantalla completa.
 3. Mesura la distància entre el projector i les caixes i anota-la al Google Docs de la Sessió 3.
 
-**3. Calibra els vèrtexs i afegeix continguts (Imatges o p5.js)**  
-Arrossega les 4 cantonades de cada capa fins que coincideixin exactament amb les arestes físiques de les caixes. Després, assigna a cada cara una imatge, un vídeo en bucle o una animació amb **p5.js**.
+**3. Calibra els vèrtexs**  
+Arrossega les 4 cantonades de cada capa fins que coincideixin exactament amb les arestes físiques de les caixes. 
+
+<Simulador3DMapping2 />
+
+**4. Afegir imatges, vídeo o animacions P5.js**
+
+Assigna a cada cara una imatge, un vídeo en bucle o una animació amb **p5.js**.
 
 <div class="vm-split-grid">
   <div class="vm-split-col">
@@ -184,7 +194,7 @@ p.draw = function() {
   </div>
 </div>
 
-**4. Omple la rúbrica d'autoavaluació**  
+**5. Omple la rúbrica d'autoavaluació**  
 Obre el **Google Docs de la Sessió 3** i completa la taula rúbrica d'autoavaluació (marcant el nivell en què et trobes en funcionament de l'app, precisió del calibratge, mode projecció i creativitat) abans de la mostra final.
 
 </div>
